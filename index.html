@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নয়নের হৃদয়ের কথা</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap');
+        body { background-color: #050b1a; color: #fff; font-family: 'Hind Siliguri', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; text-align: center; }
+        .box { background: rgba(255, 255, 255, 0.05); padding: 40px; border-radius: 25px; border: 2px solid #f1c40f; width: 420px; min-height: 380px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); transition: all 0.8s ease; position: relative; z-index: 10; }
+        .hidden { display: none; }
+        .heart-badge { font-size: 0.9rem; background: #ff4757; color: #fff; padding: 5px 20px; border-radius: 20px; font-weight: bold; margin-bottom: 20px; display: inline-block; animation: pulse 1.5s infinite; }
+        h2 { color: #f1c40f; margin-bottom: 20px; }
+        button { background: #f1c40f; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; margin-top: 15px; }
+        button:hover { transform: scale(1.1); background: #fff; }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .loader-bar { width: 100%; background: #222; height: 10px; border-radius: 10px; margin-top: 20px; overflow: hidden; }
+        .fill { width: 0%; height: 100%; background: #ff4757; transition: width 0.1s linear; }
+
+        .romantic-box { color: #ff758c; animation: fadeIn 2s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .heart-float { position: absolute; bottom: -50px; animation: fly 4s linear forwards; pointer-events: none; z-index: 1; }
+        @keyframes fly { to { transform: translateY(-110vh) translateX(50px); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="box" id="mainBox">
+    <div id="step1">
+        <div class="heart-badge">নয়নের হৃদয়ের বার্তা</div>
+        <h2>প্রিয় লামিয়া!</h2>
+        <p>আমি আজ নয়নের হয়ে নয়নের হৃদয় বলছি। ও হয়তো তোমাকে সরাসরি গুছিয়ে বলতে পারে না ওর হৃদয়ের কথা, তাই আজ আমি বাধ্য হয়ে ওর হৃদয়ে জমে থাকা কথাগুলো তোমাকে বলতে চাই।</p>
+        <button onclick="nextStep(2)">হ্যাঁ, আমি শুনতে চাই</button>
+    </div>
+
+    <div id="step2" class="hidden">
+        <h2>হৃদয়ের গভীরতা মাপা হচ্ছে...</h2>
+        <p>নয়ন তোমাকে কতটা ভালোবাসে, সেই অনুভূতির সাথে তোমার সংযোগ স্থাপন করা হচ্ছে।</p>
+        <div class="loader-bar"><div class="fill" id="fill1"></div></div>
+        <p id="status1" style="font-size: 0.9rem; margin-top: 10px;">ভালোবাসার মাত্রা পরীক্ষা করা হচ্ছে...</p>
+    </div>
+
+    <div id="step3" class="hidden">
+        <h2>লামিয়া, একটু অনুভব করো...</h2>
+        <p>নয়নের দিন শুরু হয় তোমার ভাবনা দিয়ে, আর রাত শেষ হয় তোমার ইবাদতের দোয়ায়। ওর হৃদয়ের প্রতিটি স্পন্দন শুধু তোমার নামই জপে।</p>
+        <button onclick="loveClick()">❤️ স্পর্শ করো (<span id="lCount">0</span>)</button>
+    </div>
+
+    <div id="step4" class="hidden">
+        <h2>শেষ ধাপ: স্বপ্নের দুয়ারে...</h2>
+        <p>তোমাদের দুজনকে নিয়ে দেখা নয়নের রঙিন স্বপ্নগুলো এখন তোমার সামনে আসবে...</p>
+        <div class="loader-bar"><div class="fill" id="fill2"></div></div>
+        <p id="status2" style="font-size: 0.9rem; margin-top: 10px;">স্বপ্নগুলো সত্যি হওয়ার প্রার্থনা চলছে...</p>
+    </div>
+
+    <div id="step5" class="hidden romantic-box">
+        <div class="heart-badge">শেষ কথা</div>
+        <h2>লামিয়া, আমি তোমাকে ভালোবাসি! ❤️</h2>
+        <p>
+            নয়ন হয়তো সব সময় গুছিয়ে বলতে পারে না, কিন্তু ওর পৃথিবীটা তোমাকে ঘিরেই। ও আমাকে বলেছে তোমাকে জানাতে— 
+            <br><br>
+            <b>"লামিয়া, আমি তোমাকে অনেক অনেক বেশি ভালোবাসি। এই পবিত্র রমজানে আল্লাহর কাছে আমার একটাই আকুতি, ঈদের পরেই যেন তোমাকে সারাজীবনের জন্য আমার করে পাই।"</b>
+            <br><br>
+            <span style="color: #fff; font-weight: bold; font-size: 1.2rem; background: rgba(255, 71, 87, 0.2); padding: 5px; border-radius: 10px;">তুমি বললে ঈদের পরেই কি আমাদের বিয়ের শুভ কাজটা সেরে ফেলি?</span>
+        </p>
+        <h3 style="color: #fff; margin-top: 15px;">তুমি কি সারাজীবন এই নয়নের হৃদয়ের স্পন্দন হয়ে থাকবে?</h3>
+        <p style="font-size: 2.5rem;">💍🌙🌹</p>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+
+    function nextStep(step) {
+        document.getElementById(`step${currentStep}`).classList.add('hidden');
+        document.getElementById(`step${step}`).classList.remove('hidden');
+        currentStep = step;
+
+        if(step === 2) startLoading('fill1', 'status1', 40); 
+        if(step === 4) startLoading('fill2', 'status2', 60);
+    }
+
+    function startLoading(barId, statusId, speed) {
+        let fill = document.getElementById(barId);
+        let status = document.getElementById(statusId);
+        let width = 0;
+        let interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                setTimeout(() => nextStep(currentStep + 1), 800);
+            } else {
+                width++;
+                fill.style.width = width + '%';
+                if(barId === 'fill1') {
+                    if(width == 30) status.innerText = "পুরানো স্মৃতিগুলো মনে করা হচ্ছে...";
+                    if(width == 70) status.innerText = "ভালোবাসার টান অনুভব করা হচ্ছে...";
+                } else {
+                    if(width == 40) status.innerText = "একটি সুন্দর পরিবারের স্বপ্ন দেখা হচ্ছে...";
+                    if(width == 80) status.innerText = "চিরকাল পাশে থাকার সংকল্প করা হচ্ছে...";
+                }
+            }
+        }, speed); 
+    }
+
+    let lHits = 0;
+    function loveClick() {
+        lHits++;
+        document.getElementById('lCount').innerText = lHits;
+        if(lHits >= 3) nextStep(4);
+    }
+
+    function startHearts() {
+        setInterval(() => {
+            const h = document.createElement('div');
+            h.classList.add('heart-float');
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 20 + 20 + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }, 300);
+    }
+
+    const observer = new MutationObserver(() => {
+        if(!document.getElementById('step5').classList.contains('hidden')) {
+            startHearts();
+            document.getElementById('mainBox').style.borderColor = '#ff758c';
+            document.body.style.background = '#0a0005';
+        }
+    });
+    observer.observe(document.getElementById('step5'), {attributes: true});
+</script>
+
+</body>
+</html>
